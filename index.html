@@ -75,10 +75,7 @@
     <section class="section" id="produits">
       <div class="section-head"><div><h2>Produits tendance</h2><p style="color:var(--muted);font-size:14px">Nos meilleures idées pour commencer</p></div><span class="link">Nouveautés</span></div>
       <div class="products">
-        <article class="card"><div class="card-img"><span class="tag">BEST SELLER</span><button class="wish"><i class="fa-regular fa-heart"></i></button><img src="https://images.unsplash.com/photo-1600086827875-a63b01f1335c?auto=format&fit=crop&w=900&q=80" alt="Support téléphone voiture"></div><div class="card-body"><div class="rating">★★★★★ <span style="color:#aaa">4.8</span></div><div class="title">Support téléphone magnétique 360° pour voiture</div><div><span class="price">79 DH</span><span class="old">99 DH</span></div><button class="add" onclick="addToCart()"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button></div></article>
-        <article class="card"><div class="card-img"><span class="tag">NOUVEAU</span><button class="wish"><i class="fa-regular fa-heart"></i></button><img src="https://images.unsplash.com/photo-1585386959984-a4155228c69b?auto=format&fit=crop&w=900&q=80" alt="Écouteurs sans fil"></div><div class="card-body"><div class="rating">★★★★★ <span style="color:#aaa">4.7</span></div><div class="title">Écouteurs Bluetooth sans fil</div><div><span class="price">129 DH</span><span class="old">159 DH</span></div><button class="add" onclick="addToCart()"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button></div></article>
-        <article class="card"><div class="card-img"><button class="wish"><i class="fa-regular fa-heart"></i></button><img src="https://images.unsplash.com/photo-1593642532744-d377ab507dc8?auto=format&fit=crop&w=900&q=80" alt="Accessoire bureau"></div><div class="card-body"><div class="rating">★★★★★ <span style="color:#aaa">4.6</span></div><div class="title">Lampe LED de bureau moderne</div><div><span class="price">119 DH</span></div><button class="add" onclick="addToCart()"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button></div></article>
-        <article class="card"><div class="card-img"><span class="tag">PROMO</span><button class="wish"><i class="fa-regular fa-heart"></i></button><img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?auto=format&fit=crop&w=900&q=80" alt="Chargeur rapide"></div><div class="card-body"><div class="rating">★★★★★ <span style="color:#aaa">4.8</span></div><div class="title">Chargeur rapide USB-C</div><div><span class="price">89 DH</span><span class="old">109 DH</span></div><button class="add" onclick="addToCart()"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button></div></article>
+        <div id="productsGrid"></div>
       </div>
       <div class="banner"><div><h2>Besoin d'aide pour commander ?</h2><p>Écrivez-nous sur WhatsApp et notre équipe vous répond.</p></div><a class="btn btn-white" href="https://wa.me/212655350423?text=Bonjour%20Planet%20Store%2C%20j%27ai%20besoin%20d%27aide%20pour%20commander."><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div>
     </section>
@@ -86,9 +83,84 @@
 
   <footer><div class="footer"><div><div class="foot-logo">Planet<span style="color:#9d6cff">Store</span></div><p>Votre boutique en ligne pour découvrir des produits utiles et tendance au Maroc.</p><div class="socials"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="https://wa.me/212655350423"><i class="fa-brands fa-whatsapp"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div></div><div><h3>Boutique</h3><p><a href="#produits">Produits</a></p><p><a href="#">Promotions</a></p><p><a href="#">Nouveautés</a></p></div><div><h3>Service</h3><p><a href="#">Livraison</a></p><p><a href="#">Paiement COD</a></p><p><a href="https://wa.me/212655350423">Contact WhatsApp</a></p></div><div><h3>Contact</h3><p>WhatsApp : 06 55 35 04 23</p><p>Maroc</p></div></div><div class="copyright">© 2026 Planet Store — Tous droits réservés.</div></footer>
   <a class="whatsapp" href="https://wa.me/212655350423?text=Bonjour%20Planet%20Store%2C%20je%20souhaite%20commander." aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-  <nav class="mobilebar"><a href="#"><i class="fa-solid fa-house"></i>Accueil</a><a href="#produits"><i class="fa-solid fa-grid-2"></i>Produits</a><a href="https://wa.me/212655350423"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a><a href="#"><i class="fa-solid fa-circle-user"></i>Compte</a></nav>
-  <script>
-    let cart=0;function addToCart(){cart++;document.getElementById('cartCount').textContent=cart;alert('Produit ajouté au panier ✅');}
-  </script>
+<nav class="mobilebar"><a href="#"><i class="fa-solid fa-house"></i>Accueil</a><a href="#produits"><i class="fa-solid fa-grid-2"></i>Produits</a><a href="https://wa.me/212655350423"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a><a href="#"><i class="fa-solid fa-circle-user"></i>Compte</a></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://bsbsfcbtcghayzncwvoq.supabase.co';
+
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zEJv5YGs0phdUJLlxjazrA_Wg0ttn_6';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let cart = 0;
+
+function addToCart() {
+  cart++;
+  document.getElementById('cartCount').textContent = cart;
+  alert('Produit ajouté au panier ✅');
+}
+
+async function loadProducts() {
+  const grid = document.getElementById('productsGrid');
+
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*');
+
+  if (error) {
+    console.error(error);
+    grid.innerHTML = '<p>Erreur lors du chargement des produits.</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    grid.innerHTML = '<p>Aucun produit disponible.</p>';
+    return;
+  }
+
+  grid.innerHTML = data.map(product => `
+    <article class="card">
+
+      <div class="card-img">
+        <span class="tag">${product.category || 'PRODUIT'}</span>
+
+        <button class="wish">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+
+        <img
+          src="${product.image_url || ''}"
+          alt="${product.name || 'Produit'}"
+        >
+      </div>
+
+      <div class="card-body">
+
+        <div class="title">
+          ${product.name || ''}
+        </div>
+
+        <div>
+          <span class="prix">
+            ${product.prix || 0} DH
+          </span>
+        </div>
+
+        <button class="add" onclick="addToCart()">
+          <i class="fa-solid fa-cart-plus"></i>
+          Ajouter au panier
+        </button>
+
+      </div>
+    </article>
+  `).join('');
+}
+
+loadProducts();
+</script>
 </body>
 </html>
